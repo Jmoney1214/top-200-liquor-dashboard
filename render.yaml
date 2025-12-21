@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: top-200-liquor-dashboard
+    runtime: static
+    buildCommand: echo "No build needed"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=3600
