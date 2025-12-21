@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop 6 - Top 200 Liquor Products | Legacy Wine & Liquor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f7fa;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 24px 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .logo p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e94560;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 40px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border: 2px solid #e1e5eb;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #e94560;
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.1);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        .filter-btn {
+            padding: 14px 24px;
+            border: 2px solid #e1e5eb;
+            border-radius: 12px;
+            background: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #e94560;
+            color: #e94560;
+        }
+
+        .filter-btn.active {
+            background: #e94560;
+            border-color: #e94560;
+            color: white;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f9fc;
+            position: sticky;
+            top: 0;
+        }
+
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            border-bottom: 2px solid #e1e5eb;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        th:hover {
+            color: #e94560;
+            background: #f1f5f9;
+        }
+
+        th.sorted {
+            color: #e94560;
+        }
+
+        th .sort-icon {
+            margin-left: 8px;
+            opacity: 0.5;
+        }
+
+        th.sorted .sort-icon {
+            opacity: 1;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #fafbfc;
+        }
+
+        .rank {
+            font-weight: 700;
+            color: #64748b;
+            width: 60px;
+        }
+
+        .rank-top3 {
+            color: #e94560;
+            font-size: 16px;
+        }
+
+        .product-name {
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+
+        .product-size {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e8f4fd;
+            color: #0369a1;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .cat-cognac { background: #fef3c7; color: #92400e; }
+        .cat-vodka { background: #e0e7ff; color: #3730a3; }
+        .cat-whiskey { background: #fee2e2; color: #991b1b; }
+        .cat-tequila { background: #d1fae5; color: #065f46; }
+        .cat-rum { background: #ffe4e6; color: #9f1239; }
+        .cat-gin { background: #ccfbf1; color: #115e59; }
+        .cat-wine { background: #fce7f3; color: #9d174d; }
+        .cat-brandy { background: #ffedd5; color: #9a3412; }
+        .cat-other { background: #f1f5f9; color: #475569; }
+
+        .qty-cell {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .revenue-cell {
+            font-weight: 600;
+            color: #059669;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560 0%, #ff6b6b 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .no-results h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .header-stats {
+                gap: 20px;
+            }
+
+            .stat-value {
+                font-size: 22px;
+            }
+
+            th, td {
+                padding: 12px;
+            }
+
+            .product-size {
+                display: block;
+                margin-left: 0;
+                margin-top: 4px;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🍷</div>
+                <div>
+                    <h1>Legacy Wine & Liquor</h1>
+                    <p>Shop 6 - Top 200 Products Report</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <div class="stat-value">200</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">$89.5K</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">2 Years</div>
+                    <div class="stat-label">Data Range</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="cognac">Cognac</button>
+            <button class="filter-btn" data-filter="vodka">Vodka</button>
+            <button class="filter-btn" data-filter="tequila">Tequila</button>
+            <button class="filter-btn" data-filter="whiskey">Whiskey</button>
+            <button class="filter-btn" data-filter="rum">Rum</button>
+            <button class="filter-btn" data-filter="gin">Gin</button>
+            <button class="filter-btn" data-filter="wine">Wine</button>
+        </div>
+
+        <div class="table-container">
+            <table id="productsTable">
+                <thead>
+                    <tr>
+                        <th data-sort="rank">Rank <span class="sort-icon">↕</span></th>
+                        <th data-sort="name">Product Name <span class="sort-icon">↕</span></th>
+                        <th data-sort="category">Category <span class="sort-icon">↕</span></th>
+                        <th data-sort="qty">Qty Sold <span class="sort-icon">↕</span></th>
+                        <th data-sort="revenue">Revenue <span class="sort-icon">↕</span></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Data pulled from Lightspeed POS | 375ml+ sizes only | Generated Dec 21, 2025</p>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { rank: 1, name: "HENNESSY VS ROUND COGNAC 375ML", qty: 342, revenue: 9063.71 },
+            { rank: 2, name: "FIREBALL CINNAMON WHISKY 375ML", qty: 223, revenue: 1994.88 },
+            { rank: 3, name: "TITO'S HANDMADE VODKA 1.75L", qty: 176, revenue: 5971.40 },
+            { rank: 4, name: "NEW AMSTERDAM VODKA 375ML", qty: 175, revenue: 1137.20 },
+            { rank: 5, name: "SKOL VODKA 375ML", qty: 172, revenue: 855.04 },
+            { rank: 6, name: "TITO'S HANDMADE VODKA 375ML", qty: 164, revenue: 2133.42 },
+            { rank: 7, name: "CROWN ROYAL APPLE WHISKY 375ML", qty: 164, revenue: 2771.92 },
+            { rank: 8, name: "DON JULIO REPOSADO TEQUILA 375ML", qty: 164, revenue: 4621.36 },
+            { rank: 9, name: "SKOL VODKA 1.75L", qty: 162, revenue: 2259.03 },
+            { rank: 10, name: "REMY MARTIN VSOP COGNAC 375ML", qty: 149, revenue: 4232.18 },
+            { rank: 11, name: "MCCORMICK VODKA 375ML", qty: 146, revenue: 723.51 },
+            { rank: 12, name: "COURVOISIER VS COGNAC 375ML", qty: 129, revenue: 2177.21 },
+            { rank: 13, name: "PATRON TEQUILA SILVER 375ML", qty: 126, revenue: 3315.84 },
+            { rank: 14, name: "CROWN ROYAL CANADIAN WHISKEY 375ML", qty: 119, revenue: 2021.81 },
+            { rank: 15, name: "ESPOLON BLANCO TEQUILA 375ML", qty: 119, revenue: 2000.56 },
+            { rank: 16, name: "BACARDI GOLD RUM 375ML", qty: 116, revenue: 926.84 },
+            { rank: 17, name: "ESPOLON REPOSADO 375ML", qty: 111, revenue: 1885.34 },
+            { rank: 18, name: "TITO'S HANDMADE VODKA 1L", qty: 106, revenue: 2956.72 },
+            { rank: 19, name: "PLATINUM 7X VODKA 1.75L", qty: 106, revenue: 1762.64 },
+            { rank: 20, name: "SMIRNOFF VODKA 375ML", qty: 96, revenue: 766.04 },
+            { rank: 21, name: "SEAGRAMS EXTRA SMOOTH VODKA 375ML", qty: 95, revenue: 569.05 },
+            { rank: 22, name: "DON JULIO BLANCO TEQUILA 375ML", qty: 94, revenue: 2522.46 },
+            { rank: 23, name: "TAYLOR PORT WINE 1.5L", qty: 89, revenue: 1462.51 },
+            { rank: 24, name: "ST REMY VSOP 375ML", qty: 87, revenue: 695.13 },
+            { rank: 25, name: "JIM BEAM BOURBON 375ML", qty: 82, revenue: 818.18 },
+            { rank: 26, name: "FLEISCHMANN'S GIN 375ML", qty: 80, revenue: 395.69 },
+            { rank: 27, name: "E&J XO 375ML", qty: 80, revenue: 721.21 },
+            { rank: 28, name: "E&J VS BRANDY 375ML", qty: 79, revenue: 630.42 },
+            { rank: 29, name: "PAUL MASSON VS BRANDY 375ML", qty: 79, revenue: 628.21 },
+            { rank: 30, name: "BACARDI SUPERIOR RUM 375ML", qty: 76, revenue: 607.24 },
+            { rank: 31, name: "E&J VSOP 375ML", qty: 74, revenue: 665.26 },
+            { rank: 32, name: "NEW AMSTERDAM PEACH VODKA 375ML", qty: 73, revenue: 472.27 },
+            { rank: 33, name: "SMIRNOFF VODKA 1.75L", qty: 72, revenue: 1450.32 },
+            { rank: 34, name: "NEW AMSTERDAM VODKA 80 PROOF 1.75L", qty: 66, revenue: 1449.34 },
+            { rank: 35, name: "E&J VS 1L", qty: 62, revenue: 930.53 },
+            { rank: 36, name: "DUSSE VSOP COGNAC 375ML", qty: 61, revenue: 2157.46 },
+            { rank: 37, name: "CANADIAN LTD WHISKY 375ML", qty: 54, revenue: 260.46 },
+            { rank: 38, name: "SOUTHERN COMFORT WHISKEY 375ML", qty: 54, revenue: 379.46 },
+            { rank: 39, name: "NEW AMSTERDAM PINEAPPLE VODKA 375ML", qty: 50, revenue: 347.51 },
+            { rank: 40, name: "REMY MARTIN V COGNAC 375ML", qty: 48, revenue: 1099.52 },
+            { rank: 41, name: "NEW AMSTERDAM PINK WHITNEY 375ML", qty: 48, revenue: 334.52 },
+            { rank: 42, name: "SALIGNAC COGNAC 375ML", qty: 47, revenue: 651.53 },
+            { rank: 43, name: "JACK DANIELS GLASS BOTTLE 375ML", qty: 47, revenue: 749.45 },
+            { rank: 44, name: "SEAGRAMS EXTRA DRY GIN 375ML", qty: 46, revenue: 379.64 },
+            { rank: 45, name: "1800 REPOSADO TEQUILA 375ML", qty: 46, revenue: 869.54 },
+            { rank: 46, name: "MCCORMICK GIN 375ML", qty: 45, revenue: 224.55 },
+            { rank: 47, name: "PATRON REPOSADO TEQUILA 375ML", qty: 43, revenue: 1081.78 },
+            { rank: 48, name: "DON JULIO ANEJO TEQUILA 375ML", qty: 43, revenue: 1284.57 },
+            { rank: 49, name: "1800 BLANCO TEQUILA 375ML", qty: 42, revenue: 797.58 },
+            { rank: 50, name: "TEREMANA TEQUILA BLANCO 375ML", qty: 42, revenue: 775.43 },
+            { rank: 51, name: "NEW AMSTERDAM TANGERINE VODKA 375ML", qty: 42, revenue: 293.58 },
+            { rank: 52, name: "JAMESON IRISH WHISKEY 375ML", qty: 38, revenue: 589.45 },
+            { rank: 53, name: "JOSE CUERVO GOLD TEQUILA 375ML", qty: 37, revenue: 517.63 },
+            { rank: 54, name: "HENNESSY VS COGNAC FLASK 375ML", qty: 36, revenue: 972.55 },
+            { rank: 55, name: "RAIN VODKA 1.75L", qty: 35, revenue: 721.00 },
+            { rank: 56, name: "E&J VSOP BRANDY 1.75L", qty: 34, revenue: 883.66 },
+            { rank: 57, name: "JOSE CUERVO SILVER TEQUILA 375ML", qty: 32, revenue: 439.61 },
+            { rank: 58, name: "GREY GOOSE VODKA 375ML", qty: 32, revenue: 638.69 },
+            { rank: 59, name: "ON THE ROCKS BLUE HAWAIIAN 375ML", qty: 32, revenue: 345.68 },
+            { rank: 60, name: "MARGARITAVILLE SILVER TEQUILA 1.75L", qty: 31, revenue: 753.09 },
+            { rank: 61, name: "SKOL GIN 375ML", qty: 31, revenue: 154.69 },
+            { rank: 62, name: "CAPTAIN MORGAN SPICED RUM 375ML", qty: 30, revenue: 299.70 },
+            { rank: 63, name: "DAMSO WATERMELON SOJU 375ML", qty: 30, revenue: 230.71 },
+            { rank: 64, name: "CA MONTEBELLO MOSCATO 375ML", qty: 30, revenue: 265.70 },
+            { rank: 65, name: "FLEISCHMANNS EXTRA DRY GIN 1.75L", qty: 29, revenue: 443.71 },
+            { rank: 66, name: "JACK DANIELS BLACK 1.75L", qty: 29, revenue: 1190.24 },
+            { rank: 67, name: "CIROC PINEAPPLE VODKA 375ML", qty: 27, revenue: 512.73 },
+            { rank: 68, name: "MCCORMICK GIN 1.75L", qty: 26, revenue: 409.74 },
+            { rank: 69, name: "FLEISCHMANNS VODKA 375ML", qty: 26, revenue: 125.49 },
+            { rank: 70, name: "BACARDI SUPERIOR RUM 1L", qty: 26, revenue: 510.74 },
+            { rank: 71, name: "CROWN ROYAL CANADIAN WHISKEY 1.75L", qty: 26, revenue: 1197.74 },
+            { rank: 72, name: "CANADIAN MIST PET 375ML", qty: 26, revenue: 207.34 },
+            { rank: 73, name: "BLACK VELVET CANADIAN WHISKY 375ML", qty: 25, revenue: 144.85 },
+            { rank: 74, name: "1800 BLANCO TEQUILA 1.75L", qty: 25, revenue: 1119.35 },
+            { rank: 75, name: "CAPTAIN MORGAN SPICED RUM PET 1.75L", qty: 25, revenue: 668.41 },
+            { rank: 76, name: "JIM BEAM VANILLA BOURBON WHISKEY 375ML", qty: 25, revenue: 224.75 },
+            { rank: 77, name: "MCCORMICK VODKA 1.75L", qty: 25, revenue: 362.95 },
+            { rank: 78, name: "DAMSO PEACH SOJU 375ML", qty: 25, revenue: 191.76 },
+            { rank: 79, name: "JACK DANIELS PLASTIC 375ML WHISKEY", qty: 24, revenue: 383.76 },
+            { rank: 80, name: "MASTER OF MIXES SWEET N SOUR MIXER 1L", qty: 24, revenue: 127.26 },
+            { rank: 81, name: "JOSE CUERVO MARGARITA MIX 1L", qty: 24, revenue: 122.86 },
+            { rank: 82, name: "NEW AMSTERDAM DRY GIN 375ML", qty: 24, revenue: 119.76 },
+            { rank: 83, name: "CROWN ROYAL PEACH WHISKY 375ML", qty: 24, revenue: 455.76 },
+            { rank: 84, name: "CRYSTAL PALACE LONDON DRY GIN 375ML", qty: 24, revenue: 95.76 },
+            { rank: 85, name: "BACARDI SUPERIOR GLASS RUM 1.75L", qty: 23, revenue: 528.77 },
+            { rank: 86, name: "JIM BEAM BOURBON WHISKEY 1.75L", qty: 23, revenue: 655.27 },
+            { rank: 87, name: "CROWN ROYAL APPLE CANADIAN WHISKY 1.75L", qty: 23, revenue: 1134.02 },
+            { rank: 88, name: "CRYSTAL PALACE DELUXE VODKA 375ML", qty: 23, revenue: 90.77 },
+            { rank: 89, name: "E&J VS BRANDY 1.75L", qty: 21, revenue: 500.79 },
+            { rank: 90, name: "CIROC PEACH VODKA 375ML", qty: 20, revenue: 373.85 },
+            { rank: 91, name: "GREY GOOSE VODKA 1.75L", qty: 20, revenue: 1059.80 },
+            { rank: 92, name: "REMY MARTIN 1738 COGNAC 375ML", qty: 20, revenue: 654.80 },
+            { rank: 93, name: "BAREFOOT PINK MOSCATO WINE 1.5L", qty: 20, revenue: 238.00 },
+            { rank: 94, name: "BUMBU RUM 375ML", qty: 20, revenue: 410.40 },
+            { rank: 95, name: "MALIBU COCONUT RUM 375ML", qty: 20, revenue: 167.46 },
+            { rank: 96, name: "HANJAN LYCHEE SOJU 375ML", qty: 20, revenue: 99.80 },
+            { rank: 97, name: "HANJAN STRAWBERRY SOJU 375ML", qty: 20, revenue: 99.80 },
+            { rank: 98, name: "SEAGRAMS TROPICAL PINEAPPLE VODKA 375ML", qty: 19, revenue: 113.81 },
+            { rank: 99, name: "BACARDI GOLD RUM 1.75L", qty: 19, revenue: 436.91 },
+            { rank: 100, name: "99 BRAND PINEAPPLES 375ML", qty: 19, revenue: 112.74 },
+            { rank: 101, name: "GARRISON BROTHERS 375ML", qty: 19, revenue: 341.81 },
+            { rank: 102, name: "PAUL MASSON APPLE 375ML", qty: 19, revenue: 151.81 },
+            { rank: 103, name: "ESPOLON BLANCO TEQUILA 1.75L", qty: 19, revenue: 993.06 },
+            { rank: 104, name: "ESPOLON REPOSADO 1.75L", qty: 19, revenue: 1038.81 },
+            { rank: 105, name: "P1 VODKA 1L", qty: 19, revenue: 366.58 },
+            { rank: 106, name: "ON THE ROCKS ESPRESSO MARTINI 375ML", qty: 19, revenue: 220.11 },
+            { rank: 107, name: "DAMSO LYCHEE SOJU 375ML", qty: 19, revenue: 150.81 },
+            { rank: 108, name: "BACARDI SUPERIOR PET 1.75L", qty: 19, revenue: 436.81 },
+            { rank: 109, name: "BACARDI GOLD RUM 1L", qty: 18, revenue: 354.82 },
+            { rank: 110, name: "E&J VSOP 1L", qty: 18, revenue: 285.27 },
+            { rank: 111, name: "CROWN ROYAL VANILLA WHISKY 375ML", qty: 17, revenue: 288.83 },
+            { rank: 112, name: "CIROC VS BRANDY 375ML", qty: 17, revenue: 339.83 },
+            { rank: 113, name: "BAREFOOT MOSCATO 1.5L", qty: 17, revenue: 201.23 },
+            { rank: 114, name: "MILAGRO TEQUILA SILVER 375ML", qty: 17, revenue: 289.88 },
+            { rank: 115, name: "TEREMANA REPOSADO TEQUILA 375ML", qty: 17, revenue: 337.83 },
+            { rank: 116, name: "NEW AMSTERDAM RED BERRY VODKA 375ML", qty: 17, revenue: 118.48 },
+            { rank: 117, name: "HANJAN PEACH SOJU 375ML", qty: 17, revenue: 84.83 },
+            { rank: 118, name: "ABSOLUT VODKA 1.75L (GLUTEN FREE)", qty: 16, revenue: 533.77 },
+            { rank: 119, name: "GRAN CORAMINO CRISTALINO TEQUILA 375ML", qty: 16, revenue: 326.36 },
+            { rank: 120, name: "ALBERTONI CABERNET SAUVIGNON 1.5L", qty: 16, revenue: 161.84 },
+            { rank: 121, name: "SVEDKA STRAWBERRY LEMONADE 375ML", qty: 15, revenue: 119.45 },
+            { rank: 122, name: "WRAY & NEPHEW OVERPROOF RUM 375ML", qty: 15, revenue: 209.85 },
+            { rank: 123, name: "JOSE CUERVO ESPECIAL SILVER TEQUILA 1.75L", qty: 15, revenue: 585.85 },
+            { rank: 124, name: "PATRON ANEJO 375ML", qty: 15, revenue: 444.11 },
+            { rank: 125, name: "CIROC RED BERRY VODKA 375ML", qty: 14, revenue: 260.86 },
+            { rank: 126, name: "SKOL VODKA 1L", qty: 14, revenue: 167.86 },
+            { rank: 127, name: "CAPTAIN MORGAN WHITE RUM 1.75L", qty: 14, revenue: 361.86 },
+            { rank: 128, name: "MARGARITAVILLE GOLD TEQUILA 375ML", qty: 13, revenue: 129.87 },
+            { rank: 129, name: "SVEDKA VODKA 1.75L", qty: 13, revenue: 287.62 },
+            { rank: 130, name: "BUFFALO TRACE 1L", qty: 13, revenue: 563.87 },
+            { rank: 131, name: "BOLS OLD FASHIONED PREMIXED COCKTAIL 375ML", qty: 13, revenue: 64.87 },
+            { rank: 132, name: "SAILOR JERRY SPICED RUM 375ML", qty: 12, revenue: 119.88 },
+            { rank: 133, name: "MALIBU COCONUT RUM 1.75L", qty: 12, revenue: 325.88 },
+            { rank: 134, name: "JACK DANIELS HONEY WHISKEY 375ML", qty: 12, revenue: 191.88 },
+            { rank: 135, name: "NEW AMSTERDAM PINEAPPLE VODKA 1.75L", qty: 12, revenue: 251.88 },
+            { rank: 136, name: "LA MARCA PROSECCO 375ML", qty: 12, revenue: 119.88 },
+            { rank: 137, name: "MASTER OF MIXES SIMPLE SYRUP 375ML", qty: 12, revenue: 47.88 },
+            { rank: 138, name: "BAREFOOT PINOT GRIGIO WINE 1.5L", qty: 12, revenue: 142.68 },
+            { rank: 139, name: "MEUKOW VS 375ML", qty: 12, revenue: 179.88 },
+            { rank: 140, name: "BAREFOOT WHITE ZINFINDEL WINE 1.5L", qty: 12, revenue: 143.88 },
+            { rank: 141, name: "MONTEZUMA BLANCO 1L", qty: 12, revenue: 155.88 },
+            { rank: 142, name: "NEW AMSTERDAM PASSIONFRUIT VODKA 375ML", qty: 12, revenue: 78.03 },
+            { rank: 143, name: "CASAMIGOS CRISTALINO 375ML", qty: 12, revenue: 344.88 },
+            { rank: 144, name: "VENDANGE VIBE BLUE RASPBERRY 500ML", qty: 12, revenue: 35.92 },
+            { rank: 145, name: "ON THE ROCKS STRAWBERRY CRUZAN 375ML", qty: 12, revenue: 133.88 },
+            { rank: 146, name: "HANJAN WATERMELON SOJU 375ML", qty: 12, revenue: 59.88 },
+            { rank: 147, name: "FIREBALL CINNAMON WHISKY 1.75L PLASTIC", qty: 11, revenue: 238.69 },
+            { rank: 148, name: "HENNESSY VS COGNAC 1.75L", qty: 11, revenue: 1038.88 },
+            { rank: 149, name: "ST REMY VSOP FRENCH BRANDY 1.75L", qty: 11, revenue: 318.89 },
+            { rank: 150, name: "KAHLUA THE ORIGINAL LIQUEUR 1.75L", qty: 11, revenue: 500.89 },
+            { rank: 151, name: "LUC BELAIRE RARE ROSE 375ML", qty: 11, revenue: 198.90 },
+            { rank: 152, name: "WOODFORD RESERVE BOURBON WHISKEY 1.75L", qty: 11, revenue: 715.89 },
+            { rank: 153, name: "LUC BELAIRE RARE LUXE CUVEE 375ML", qty: 11, revenue: 207.89 },
+            { rank: 154, name: "BAREFOOT MERLOT WINE 1.5L", qty: 11, revenue: 131.29 },
+            { rank: 155, name: "JOHNNIE WALKER BLACK LABEL 375ML", qty: 11, revenue: 275.01 },
+            { rank: 156, name: "POPOV VODKA 375ML", qty: 11, revenue: 65.89 },
+            { rank: 157, name: "EL JIMADOR SILVER TEQUILA 375ML", qty: 11, revenue: 129.90 },
+            { rank: 158, name: "GRANTS SCOTCH BLENDED 1.75L", qty: 11, revenue: 285.89 },
+            { rank: 159, name: "GRAN CORAMINO REPOSADO 375ML", qty: 11, revenue: 214.90 },
+            { rank: 160, name: "CAMARENA SILVER TEQUILA 1.75L", qty: 10, revenue: 379.90 },
+            { rank: 161, name: "PAUL MASSON VS BRANDY 1.75L", qty: 10, revenue: 229.90 },
+            { rank: 162, name: "SEAGRAMS EXTRA DRY GIN 1.75L", qty: 10, revenue: 239.90 },
+            { rank: 163, name: "BAREFOOT CABERNET SAUVIGNON WINE 1.5L", qty: 10, revenue: 114.32 },
+            { rank: 164, name: "CALYPSO SPICED RUM 1.75L", qty: 10, revenue: 149.90 },
+            { rank: 165, name: "CASAMIGOS BLANCO TEQUILA 375ML", qty: 10, revenue: 289.90 },
+            { rank: 166, name: "CHI CHIS PINA COLADA PREMIXED COCKTAIL 1.75L", qty: 10, revenue: 109.35 },
+            { rank: 167, name: "REMY MARTIN 1738 1L", qty: 10, revenue: 899.90 },
+            { rank: 168, name: "MASTER OF MIXES SINGLE PRESSED LIME JUICE 375ML", qty: 10, revenue: 39.90 },
+            { rank: 169, name: "DON JULIO REPOSADO 1.75L", qty: 10, revenue: 919.90 },
+            { rank: 170, name: "CROWN ROYAL PEACH CANADIAN WHISKY 1.75L", qty: 10, revenue: 496.90 },
+            { rank: 171, name: "NEW AMSTERDAM PINK WHITNEY 1.75L", qty: 10, revenue: 221.65 },
+            { rank: 172, name: "DON JULIO 1942 ANEJO 375ML", qty: 10, revenue: 839.90 },
+            { rank: 173, name: "SEAGRAMS 7 WHISKEY 1.75L", qty: 9, revenue: 197.91 },
+            { rank: 174, name: "PINNACLE VODKA 1.75L", qty: 9, revenue: 179.91 },
+            { rank: 175, name: "WRAY & NEPHEW OVERPROOF RUM 1.75L", qty: 9, revenue: 418.91 },
+            { rank: 176, name: "TULLAMORE DEW IRISH WHISKEY 1.75L", qty: 9, revenue: 350.91 },
+            { rank: 177, name: "1800 COCONUT TEQUILA 375ML", qty: 9, revenue: 164.93 },
+            { rank: 178, name: "PAUL MASSON PEACH 375ML", qty: 9, revenue: 71.91 },
+            { rank: 179, name: "MASTER OF MIXES MARGARITA MIXER 1.75L", qty: 9, revenue: 71.91 },
+            { rank: 180, name: "CIROC APPLE VODKA 375ML", qty: 9, revenue: 163.44 },
+            { rank: 181, name: "CHESTERFIELD VODKA 375ML", qty: 9, revenue: 44.91 },
+            { rank: 182, name: "BLACK VELVET CANADIAN WHISKY 1.75L", qty: 9, revenue: 159.21 },
+            { rank: 183, name: "YELLOW TAIL MOSCATO 1.5L", qty: 9, revenue: 116.91 },
+            { rank: 184, name: "YELLOW TAIL PINOT GRIGIO 1.5L", qty: 9, revenue: 109.43 },
+            { rank: 185, name: "1800 MARGARITA PINEAPPLE PREMIXED COCKTAIL 1.75L", qty: 9, revenue: 179.91 },
+            { rank: 186, name: "MONTEZUMA GOLD 1L TEQUILA", qty: 9, revenue: 116.91 },
+            { rank: 187, name: "BLACK BOX WHISKEY 1.75L", qty: 9, revenue: 116.91 },
+            { rank: 188, name: "YELLOW TAIL PINK MOSCATO 1.5L", qty: 9, revenue: 116.91 },
+            { rank: 189, name: "MASTER OF MIXES STRAWBERRY MIXER 1L", qty: 9, revenue: 44.91 },
+            { rank: 190, name: "FIREBALL CINNAMON WHISKY 1.75L GLASS", qty: 9, revenue: 197.91 },
+            { rank: 191, name: "ON THE ROCKS MARGARITA 375ML", qty: 9, revenue: 103.91 },
+            { rank: 192, name: "HANJAN MANDARIN ORANGE SOJU 375ML", qty: 9, revenue: 44.91 },
+            { rank: 193, name: "ALBERTONI CHARDONNAY 1.5L", qty: 9, revenue: 88.91 },
+            { rank: 194, name: "NEW AMSTERDAM PEACH 1.75L", qty: 8, revenue: 159.92 },
+            { rank: 195, name: "SAILOR JERRY SPICED RUM NAVY CLUB 1.75L", qty: 8, revenue: 198.67 },
+            { rank: 196, name: "99 BRAND PEPPERMINT 375ML", qty: 8, revenue: 45.46 },
+            { rank: 197, name: "MASTER OF MIXES GRENADINE SYRUP 375ML", qty: 8, revenue: 31.92 },
+            { rank: 198, name: "BACARDI ZOMBIE 1.75L", qty: 8, revenue: 158.92 },
+            { rank: 199, name: "PALO VIEJO WHITE RUM 1.75L", qty: 8, revenue: 159.92 },
+            { rank: 200, name: "CROWN ROYAL VANILLA CANADIAN WHISKY 1.75L", qty: 8, revenue: 380.00 }
+        ];
+
+        const maxQty = Math.max(...products.map(p => p.qty));
+
+        function getCategory(name) {
+            const n = name.toLowerCase();
+            if (n.includes('cognac') || n.includes('hennessy') || n.includes('remy') || n.includes('courvoisier') || n.includes('dusse') || n.includes('salignac') || n.includes('meukow')) return 'cognac';
+            if (n.includes('vodka') || n.includes('smirnoff') || n.includes('tito') || n.includes('skol') && !n.includes('gin') || n.includes('absolut') || n.includes('grey goose') || n.includes('ciroc') && !n.includes('brandy') || n.includes('svedka') || n.includes('popov') || n.includes('pinnacle') || n.includes('rain vodka') || n.includes('p1 vodka')) return 'vodka';
+            if (n.includes('tequila') || n.includes('don julio') || n.includes('patron') || n.includes('espolon') || n.includes('1800') || n.includes('jose cuervo') || n.includes('teremana') || n.includes('casamigos') || n.includes('milagro') || n.includes('margaritaville') || n.includes('el jimador') || n.includes('camarena') || n.includes('montezuma') || n.includes('coramino')) return 'tequila';
+            if (n.includes('whisky') || n.includes('whiskey') || n.includes('bourbon') || n.includes('crown royal') || n.includes('jack daniels') || n.includes('jim beam') || n.includes('jameson') || n.includes('fireball') || n.includes('canadian') || n.includes('southern comfort') || n.includes('johnnie walker') || n.includes('woodford') || n.includes('buffalo trace') || n.includes('tullamore') || n.includes('seagrams 7') || n.includes('black box whiskey') || n.includes('garrison') || n.includes('scotch')) return 'whiskey';
+            if (n.includes('rum') || n.includes('bacardi') || n.includes('captain morgan') || n.includes('malibu') || n.includes('sailor jerry') || n.includes('bumbu') || n.includes('wray') || n.includes('calypso') || n.includes('palo viejo')) return 'rum';
+            if (n.includes('gin') || n.includes('fleischmann') && n.includes('gin') || n.includes('mccormick gin') || n.includes('seagram') && n.includes('gin') || n.includes('crystal palace') && n.includes('gin')) return 'gin';
+            if (n.includes('wine') || n.includes('moscato') || n.includes('prosecco') || n.includes('barefoot') || n.includes('cabernet') || n.includes('chardonnay') || n.includes('pinot') || n.includes('merlot') || n.includes('zinfandel') || n.includes('port') || n.includes('belaire') || n.includes('yellow tail') || n.includes('albertoni') || n.includes('vendange')) return 'wine';
+            if (n.includes('brandy') || n.includes('e&j') || n.includes('paul masson') || n.includes('st remy')) return 'brandy';
+            return 'other';
+        }
+
+        function extractSize(name) {
+            const match = name.match(/(\d+\.?\d*\s*(ML|L)\b)/i);
+            return match ? match[1].toUpperCase() : '';
+        }
+
+        let currentFilter = 'all';
+        let currentSort = { field: 'rank', asc: true };
+
+        function renderTable() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const tbody = document.getElementById('tableBody');
+
+            let filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(search);
+                const matchesFilter = currentFilter === 'all' || getCategory(p.name) === currentFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            filtered.sort((a, b) => {
+                let aVal, bVal;
+                switch (currentSort.field) {
+                    case 'rank': aVal = a.rank; bVal = b.rank; break;
+                    case 'name': aVal = a.name; bVal = b.name; break;
+                    case 'category': aVal = getCategory(a.name); bVal = getCategory(b.name); break;
+                    case 'qty': aVal = a.qty; bVal = b.qty; break;
+                    case 'revenue': aVal = a.revenue; bVal = b.revenue; break;
+                }
+                if (typeof aVal === 'string') {
+                    return currentSort.asc ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+                }
+                return currentSort.asc ? aVal - bVal : bVal - aVal;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            <div class="no-results">
+                                <h3>No products found</h3>
+                                <p>Try adjusting your search or filter</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const cat = getCategory(p.name);
+                const size = extractSize(p.name);
+                const pctWidth = (p.qty / maxQty * 100).toFixed(1);
+
+                return `
+                    <tr>
+                        <td class="rank ${p.rank <= 3 ? 'rank-top3' : ''}">#${p.rank}</td>
+                        <td>
+                            <span class="product-name">${p.name.replace(size, '').trim()}</span>
+                            ${size ? `<span class="product-size">${size}</span>` : ''}
+                        </td>
+                        <td><span class="category-badge cat-${cat}">${cat.charAt(0).toUpperCase() + cat.slice(1)}</span></td>
+                        <td>
+                            <div class="qty-cell">${p.qty.toLocaleString()}</div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: ${pctWidth}%"></div></div>
+                        </td>
+                        <td class="revenue-cell">$${p.revenue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderTable);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll('th[data-sort]').forEach(th => {
+            th.addEventListener('click', () => {
+                const field = th.dataset.sort;
+                if (currentSort.field === field) {
+                    currentSort.asc = !currentSort.asc;
+                } else {
+                    currentSort = { field, asc: field === 'rank' };
+                }
+                document.querySelectorAll('th').forEach(t => t.classList.remove('sorted'));
+                th.classList.add('sorted');
+                th.querySelector('.sort-icon').textContent = currentSort.asc ? '↑' : '↓';
+                renderTable();
+            });
+        });
+
+        renderTable();
+    </script>
+</body>
+</html>
